@@ -9,6 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -48,7 +49,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           HoodmanLive couldn't load this page
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          An unexpected error interrupted this page. Please try again, or return to the BAAH PLATINUM™ communiqué.
+          An unexpected error interrupted this page. Please try again, or return to the BAAH
+          PLATINUM™ communiqué.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -78,24 +80,51 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "BAAH PLATINUM™ — African Brand Ambassador Impact Honors | HoodmanLive" },
-      { name: "description", content: "Explore BAAH PLATINUM™, the African brand ambassador recognition initiative focused on measurable brand impact, enterprise growth and social development." },
-      { name: "robots", content: typeof process !== "undefined" && process.env.VERCEL_ENV === "production" ? "index, follow" : "noindex, nofollow" },
+      {
+        name: "description",
+        content:
+          "Explore BAAH PLATINUM™, the African brand ambassador recognition initiative focused on measurable brand impact, enterprise growth and social development.",
+      },
+      {
+        name: "robots",
+        content:
+          typeof process !== "undefined" && process.env.VERCEL_ENV === "production"
+            ? "index, follow"
+            : "noindex, nofollow",
+      },
       { name: "author", content: "HoodmanLive" },
       { property: "og:url", content: "https://hoodmanlive.com/" },
       { property: "og:site_name", content: "HoodmanLive" },
-      { property: "og:title", content: "BAAH PLATINUM™ — African Brand Ambassador Impact Honors | HoodmanLive" },
-      { property: "og:description", content: "Recognising African brand ambassadors turning brand influence into economic growth and social impact." },
+      {
+        property: "og:title",
+        content: "BAAH PLATINUM™ — African Brand Ambassador Impact Honors | HoodmanLive",
+      },
+      {
+        property: "og:description",
+        content:
+          "Recognising African brand ambassadors turning brand influence into economic growth and social impact.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://raw.githubusercontent.com/Lhaude19/image_bucket/main/Asset%2014-100.jpg" },
-      { property: "og:image:alt", content: "BAAH PLATINUM™ African Brand Ambassador Impact Honors" },
+      {
+        property: "og:image",
+        content: "https://raw.githubusercontent.com/Lhaude19/image_bucket/main/Asset%2014-100.jpg",
+      },
+      {
+        property: "og:image:alt",
+        content: "BAAH PLATINUM™ African Brand Ambassador Impact Honors",
+      },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", type: "image/png", href: "https://raw.githubusercontent.com/Lhaude19/image_bucket/main/Group%201.png" },
+      {
+        rel: "icon",
+        type: "image/png",
+        href: "https://raw.githubusercontent.com/Lhaude19/image_bucket/main/Group%201.png",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -112,6 +141,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <Analytics />
         <Scripts />
       </body>
     </html>
