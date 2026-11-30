@@ -15,8 +15,17 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: TITLE },
       { name: "description", content: DESC },
-      { name: "keywords", content: "BAAH PLATINUM, Brands Ambassador Africa Impact Honors, African brand ambassadors, Top 100 brand ambassadors Africa, Africa influencers, brand influence, social impact, economic growth" },
-      { name: "robots", content: IS_PRODUCTION ? "index, follow, max-image-preview:large, max-snippet:-1" : "noindex, nofollow" },
+      {
+        name: "keywords",
+        content:
+          "BAAH PLATINUM, Brands Ambassador Africa Impact Honors, African brand ambassadors, Top 100 brand ambassadors Africa, Africa influencers, brand influence, social impact, economic growth",
+      },
+      {
+        name: "robots",
+        content: IS_PRODUCTION
+          ? "index, follow, max-image-preview:large, max-snippet:-1"
+          : "noindex, nofollow",
+      },
       { name: "author", content: "BAAH PLATINUM™" },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
@@ -25,7 +34,10 @@ export const Route = createFileRoute("/")({
       { property: "og:site_name", content: "BAAH PLATINUM™" },
       { property: "og:locale", content: "en_GB" },
       { property: "og:image", content: IMG },
-      { property: "og:image:alt", content: "BAAH PLATINUM™ Brands Ambassador Africa Impact Honors" },
+      {
+        property: "og:image:alt",
+        content: "BAAH PLATINUM™ Brands Ambassador Africa Impact Honors",
+      },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:url", content: SITE },
       { name: "twitter:title", content: TITLE },
@@ -35,7 +47,11 @@ export const Route = createFileRoute("/")({
     links: [
       { rel: "canonical", href: SITE },
       { rel: "stylesheet", href: pageCss },
-      { rel: "icon", type: "image/png", href: "https://raw.githubusercontent.com/Lhaude19/image_bucket/main/Group%201.png" },
+      {
+        rel: "icon",
+        type: "image/png",
+        href: "https://raw.githubusercontent.com/Lhaude19/image_bucket/main/Group%201.png",
+      },
     ],
     scripts: [
       {
@@ -43,9 +59,32 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@graph": [
-            { "@type": "Organization", "@id": `${SITE}#org`, name: "BAAH PLATINUM™", alternateName: "Brands Ambassador Africa Impact Honors", url: SITE, logo: "https://raw.githubusercontent.com/Lhaude19/image_bucket/main/Group%201.png" },
-            { "@type": "WebSite", name: "BAAH PLATINUM™", url: SITE, publisher: { "@id": `${SITE}#org` } },
-            { "@type": "NewsArticle", headline: "BAAH PLATINUM™ Recognises African Brand Ambassadors Turning Brand Influence into Economic Growth and Social Impact", description: DESC, image: [IMG], url: SITE, mainEntityOfPage: SITE, author: { "@id": `${SITE}#org` }, publisher: { "@id": `${SITE}#org` }, inLanguage: "en" },
+            {
+              "@type": "Organization",
+              "@id": `${SITE}#org`,
+              name: "BAAH PLATINUM™",
+              alternateName: "Brands Ambassador Africa Impact Honors",
+              url: SITE,
+              logo: "https://raw.githubusercontent.com/Lhaude19/image_bucket/main/Group%201.png",
+            },
+            {
+              "@type": "WebSite",
+              name: "BAAH PLATINUM™",
+              url: SITE,
+              publisher: { "@id": `${SITE}#org` },
+            },
+            {
+              "@type": "NewsArticle",
+              headline:
+                "BAAH PLATINUM™ Recognises African Brand Ambassadors Turning Brand Influence into Economic Growth and Social Impact",
+              description: DESC,
+              image: [IMG],
+              url: SITE,
+              mainEntityOfPage: SITE,
+              author: { "@id": `${SITE}#org` },
+              publisher: { "@id": `${SITE}#org` },
+              inLanguage: "en",
+            },
           ],
         }),
       },
@@ -78,7 +117,9 @@ function Index() {
     const sections = Array.from(document.querySelectorAll<HTMLElement>(".doc section[id]"));
     const spy = new IntersectionObserver(
       (entries) => {
-        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        const vis = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         if (vis.length) {
           const id = vis[0]!.target.id;
           links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${id}`));
@@ -106,7 +147,9 @@ function Index() {
         setTimeout(() => (copyBtn.textContent = "Copy link"), 1600);
       });
     }
-    document.querySelectorAll("#printBtn, [data-print]").forEach((b) => on(b, "click", () => window.print()));
+    document
+      .querySelectorAll("#printBtn, [data-print]")
+      .forEach((b) => on(b, "click", () => window.print()));
 
     // Lightbox for figures
     document.querySelectorAll<HTMLAnchorElement>(".doc-figure a").forEach((a) =>
@@ -140,7 +183,16 @@ function Index() {
       input.placeholder = "Search 100 honorees…";
       input.setAttribute("aria-label", "Search honorees");
       bar2.appendChild(input);
-      const names = ["All", ...regions.map((r) => r.querySelector(".region-title")?.firstChild?.textContent?.trim().replace(" Africa", "") ?? "")];
+      const names = [
+        "All",
+        ...regions.map(
+          (r) =>
+            r
+              .querySelector(".region-title")
+              ?.firstChild?.textContent?.trim()
+              .replace(" Africa", "") ?? "",
+        ),
+      ];
       let active = "All";
       const chips = names.map((n) => {
         const c = document.createElement("button");
